@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#dbeeff" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Legal Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('siteTheme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch(e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg1: #dcecff;
+      --bg2: #c4dbf5;
+      --bg3: #9cc0eb;
+      --card: #ffffff;
+      --text: #18324b;
+      --icon-stroke: #4a6e8a;
+      --shadow: 0 6px 20px rgba(33,62,96,.08);
+      --shadow-hover: 0 10px 28px rgba(33,62,96,.14);
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --toggle-track: #a8c4de;
+      --toggle-dot: #1f4667;
+      --back-text: #1f4667;
+    }
+
+    [data-theme="dark"] {
+      --bg1: #071929;
+      --bg2: #0b2540;
+      --bg3: #0f2e4e;
+      --card: #112b44;
+      --text: #d4e8f8;
+      --icon-stroke: #7aaac8;
+      --shadow: 0 6px 20px rgba(0,0,0,.28);
+      --shadow-hover: 0 10px 28px rgba(0,0,0,.42);
+      --toggle-track: #0e2d47;
+      --toggle-dot: #6aaee0;
+      --back-text: #6aaee0;
+    }
+
+    html { overflow: hidden; width: 100%; height: 100%; }
+
+    body {
+      font-family: 'Sora', system-ui, sans-serif;
+      background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: background 0.32s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 14px; left: 14px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
+      border-radius: 999px;
+      padding: 8px 18px 8px 12px;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: box-shadow 0.2s var(--ease), transform 0.18s var(--ease), background 0.32s ease;
+    }
+    .back-btn:hover  { box-shadow: var(--shadow-hover); transform: translateX(-2px); }
+    .back-btn:active { transform: scale(0.96); box-shadow: var(--shadow); }
+
+    .back-btn svg {
+      width: 18px; height: 18px;
+      stroke: var(--back-text);
+      stroke-width: 2.6; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      transition: stroke 0.32s ease;
+    }
+
+    .back-label {
+      font-size: 15px; font-weight: 700;
+      color: var(--back-text);
+      letter-spacing: -0.2px;
+      transition: color 0.32s ease;
+      white-space: nowrap;
+    }
+
+    .stage {
+      width: 100%; max-width: 480px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .link-card {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: box-shadow 0.2s var(--ease), transform 0.18s var(--ease), background 0.32s ease;
+    }
+    .link-card:hover  { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    .link-card:active { transform: scale(0.98); box-shadow: var(--shadow); }
+
+    .card-icon {
+      width: 42px; height: 42px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .card-icon svg {
+      width: 28px; height: 28px;
+      fill: none;
+      stroke: var(--icon-stroke);
+      stroke-width: 1.7;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke 0.32s ease;
+    }
+
+    .card-name {
+      font-size: 15px; font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.2px;
+      transition: color 0.32s ease;
+      pointer-events: none;
+    }
+
+    .theme-toggle {
+      position: fixed; top: 16px; right: 16px;
+      width: 50px; height: 27px;
+      border-radius: 100px;
+      background: var(--toggle-track);
+      border: none; outline: none; cursor: pointer;
+      padding: 3px;
+      display: flex; align-items: center;
+      box-shadow: var(--shadow);
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.32s ease;
+      z-index: 100;
+    }
+    .toggle-dot {
+      width: 21px; height: 21px;
+      border-radius: 50%;
+      background: var(--toggle-dot);
+      transform: translateX(23px);
+      transition: transform 0.32s cubic-bezier(0.4,0,0.2,1), background 0.32s ease;
+      pointer-events: none; flex-shrink: 0;
+    }
+    [data-theme="dark"] .toggle-dot { transform: translateX(0); }
+
+    @media (max-width: 500px) {
+      .stage { gap: 10px; }
+      .link-card { padding: 15px 18px; gap: 14px; border-radius: 16px; }
+      .card-name { font-size: 14px; }
+      .back-btn { top: 12px; left: 12px; padding: 7px 15px 7px 10px; }
+      .back-label { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="http://legal-center.page.gd/" rel="noopener noreferrer" aria-label="Go back">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    <span class="back-label">Legal Centre</span>
+  </a>
+
+  <div class="stage">
+
+    <a class="link-card" href="https://terms-privacy-policy.page.gd" rel="noopener noreferrer" aria-label="Privacy Policy">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6z"/></svg>
+      </div>
+      <span class="card-name">Privacy Policy</span>
+    </a>
+
+    <a class="link-card" href="https://daylight-terms-of-servicies.page.gd" rel="noopener noreferrer" aria-label="Terms of Service">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+      </div>
+      <span class="card-name">Terms of Service</span>
+    </a>
+
+    <a class="link-card" href="https://about-for-us.page.gd" rel="noopener noreferrer" aria-label="About Us">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <span class="card-name">About Us</span>
+    </a>
+
+    <a class="link-card" href="https://disclaimer.page.gd" rel="noopener noreferrer" aria-label="Disclaimer">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <span class="card-name">Disclaimer</span>
+    </a>
+
+    <a class="link-card" href="https://cookie-policy.page.gd" rel="noopener noreferrer" aria-label="Cookie Policy">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="8.5" cy="9.5" r="1.2" stroke="none" fill="var(--icon-stroke)"/><circle cx="14.5" cy="8" r="1" stroke="none" fill="var(--icon-stroke)"/><circle cx="15" cy="14" r="1.2" stroke="none" fill="var(--icon-stroke)"/><circle cx="9" cy="15" r="1" stroke="none" fill="var(--icon-stroke)"/><circle cx="12" cy="12" r="1" stroke="none" fill="var(--icon-stroke)"/></svg>
+      </div>
+      <span class="card-name">Cookie Policy</span>
+    </a>
+
+  </div>
+
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+    <span class="toggle-dot"></span>
+  </button>
+
+  <script>
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C','U'].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === 'U')) { e.preventDefault(); }
+    });
+    document.getElementById('themeToggle').addEventListener('click', function(){
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('siteTheme', next); } catch(e){}
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', next === 'dark' ? '#071929' : '#dbeeff');
+    });
+  </script>
+</body>
+</html>
